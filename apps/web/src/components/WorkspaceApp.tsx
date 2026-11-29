@@ -1175,9 +1175,9 @@ export const WorkspaceApp = ({
 
     const loadedMemos = Array.from(memoMap.values());
     return window.edgeeverDesktop?.isAvailable && (memoSortMode === "title-asc" || memoSortMode === "title-desc")
-      ? sortDesktopTitleMemoSummaries(loadedMemos, memoSortMode, memoView !== "trash")
+      ? sortDesktopTitleMemoSummaries(loadedMemos, memoSortMode)
       : loadedMemos;
-  }, [memosQuery.data?.pages, mobileEditorReturnPreview, memoSortMode, memoView]);
+  }, [memosQuery.data?.pages, mobileEditorReturnPreview, memoSortMode]);
   const totalMemoCount = memosQuery.data?.pages[0]?.totalCount ?? memos.length;
   const handleLoadMoreMemos = useCallback(() => {
     if (!memosQuery.hasNextPage || memosQuery.isFetchingNextPage) {
